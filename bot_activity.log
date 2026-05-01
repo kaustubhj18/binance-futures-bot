@@ -1,0 +1,154 @@
+2026-05-01T14:45:06 | INFO     | __main__ | Placing BUY MARKET order | symbol=BTCUSDT qty=0.001 price=None stop=None
+2026-05-01T14:45:06 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T14:45:06 | DEBUG    | bot.client | REQUEST  ► place_market_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-05-01T14:45:07 | ERROR    | bot.client | EXCEPTION ✖ place_market_order | status_code=401 | message=API-key format invalid.
+Traceback (most recent call last):
+  File "C:\Users\jadha\OneDrive\Attachments\Documents\trading_bot\bot\client.py", line 109, in place_market_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2014): API-key format invalid.
+2026-05-01T14:49:38 | INFO     | __main__ | Placing BUY MARKET order | symbol=BTCUSDT qty=0.001 price=None stop=None
+2026-05-01T14:49:39 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T14:49:39 | DEBUG    | bot.client | REQUEST  ► place_market_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-05-01T14:49:39 | DEBUG    | bot.client | RESPONSE ◄ place_market_order | response={'orderId': 13096005414, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': '4WqXgmfxv4FCrU3krLjYnX', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1777627179657}
+2026-05-01T14:49:39 | INFO     | __main__ | Order placed successfully. orderId=13096005414
+2026-05-01T14:54:21 | INFO     | __main__ | Placing SELL LIMIT order | symbol=BTCUSDT qty=0.001 price=95000.0 stop=None
+2026-05-01T14:54:22 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T14:54:22 | DEBUG    | bot.client | REQUEST  ► place_limit_order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 95000.0, 'timeInForce': 'GTC'}
+2026-05-01T14:54:22 | DEBUG    | bot.client | RESPONSE ◄ place_limit_order | response={'orderId': 13096018525, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'tBlD0iQhQ8djP3jOKAJABK', 'price': '95000.00', 'avgPrice': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1777627462913}
+2026-05-01T14:54:22 | INFO     | __main__ | Order placed successfully. orderId=13096018525
+2026-05-01T14:56:28 | INFO     | __main__ | Placing BUY STOP_LIMIT order | symbol=BTCUSDT qty=0.001 price=65500.0 stop=65000.0
+2026-05-01T14:56:28 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T14:56:28 | DEBUG    | bot.client | REQUEST  ► place_stop_limit_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.001, 'price': 65500.0, 'stopPrice': 65000.0, 'timeInForce': 'GTC'}
+2026-05-01T14:56:29 | ERROR    | bot.client | EXCEPTION ✖ place_stop_limit_order | status_code=400 | message=Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+Traceback (most recent call last):
+  File "C:\Users\jadha\OneDrive\Attachments\Documents\trading_bot\bot\client.py", line 193, in place_stop_limit_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-01T15:00:04 | INFO     | __main__ | Placing BUY STOP_LIMIT order | symbol=BTCUSDT qty=0.001 price=65500.0 stop=65000.0
+2026-05-01T15:00:05 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T15:00:05 | DEBUG    | bot.client | REQUEST  ► place_stop_limit_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': 65500.0, 'stopPrice': 65000.0, 'timeInForce': 'GTC'}
+2026-05-01T15:00:05 | ERROR    | bot.client | EXCEPTION ✖ place_stop_limit_order | status_code=400 | message=Invalid orderType.
+Traceback (most recent call last):
+  File "C:\Users\jadha\OneDrive\Attachments\Documents\trading_bot\bot\client.py", line 193, in place_stop_limit_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1116): Invalid orderType.
+2026-05-01T15:02:03 | ERROR    | __main__ | Validation failed in interactive mode: 'quantity' must be greater than 0, got 0.0.
+2026-05-01T15:02:24 | INFO     | __main__ | Placing BUY STOP_LIMIT order | symbol=BTCUSDT qty=0.001 price=65500.0 stop=65000.0
+2026-05-01T15:02:25 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T15:02:25 | DEBUG    | bot.client | REQUEST  ► place_stop_limit_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': 65500.0, 'stopPrice': 65000.0, 'timeInForce': 'GTC'}
+2026-05-01T15:02:25 | ERROR    | bot.client | EXCEPTION ✖ place_stop_limit_order | status_code=400 | message=Invalid orderType.
+Traceback (most recent call last):
+  File "C:\Users\jadha\OneDrive\Attachments\Documents\trading_bot\bot\client.py", line 193, in place_stop_limit_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1116): Invalid orderType.
+2026-05-01T15:05:17 | INFO     | __main__ | Placing BUY STOP_LIMIT order | symbol=BTCUSDT qty=0.001 price=95500.0 stop=95000.0
+2026-05-01T15:05:18 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T15:05:18 | DEBUG    | bot.client | REQUEST  ► place_stop_limit_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.001, 'price': 95500.0, 'stopPrice': 95000.0, 'timeInForce': 'GTC'}
+2026-05-01T15:05:19 | ERROR    | bot.client | EXCEPTION ✖ place_stop_limit_order | status_code=400 | message=Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+Traceback (most recent call last):
+  File "C:\Users\jadha\OneDrive\Attachments\Documents\trading_bot\bot\client.py", line 193, in place_stop_limit_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-01T15:05:55 | INFO     | __main__ | Placing BUY STOP_LIMIT order | symbol=BTCUSDT qty=0.001 price=95000.0 stop=94500.0
+2026-05-01T15:05:55 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T15:05:55 | DEBUG    | bot.client | REQUEST  ► place_stop_limit_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': 95000.0, 'stopPrice': 94500.0, 'timeInForce': 'GTC'}
+2026-05-01T15:05:56 | ERROR    | bot.client | EXCEPTION ✖ place_stop_limit_order | status_code=400 | message=Invalid orderType.
+Traceback (most recent call last):
+  File "C:\Users\jadha\OneDrive\Attachments\Documents\trading_bot\bot\client.py", line 193, in place_stop_limit_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1116): Invalid orderType.
+2026-05-01T15:06:41 | INFO     | __main__ | Placing BUY STOP_LIMIT order | symbol=BTCUSDT qty=0.001 price=95000.0 stop=94500.0
+2026-05-01T15:06:42 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T15:06:42 | DEBUG    | bot.client | REQUEST  ► place_stop_limit_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP_LIMIT', 'quantity': 0.001, 'price': 95000.0, 'stopPrice': 94500.0, 'timeInForce': 'GTC'}
+2026-05-01T15:06:42 | ERROR    | bot.client | EXCEPTION ✖ place_stop_limit_order | status_code=400 | message=Invalid orderType.
+Traceback (most recent call last):
+  File "C:\Users\jadha\OneDrive\Attachments\Documents\trading_bot\bot\client.py", line 193, in place_stop_limit_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jadha\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1116): Invalid orderType.
+2026-05-01T15:10:01 | INFO     | __main__ | Placing BUY MARKET order | symbol=BTCUSDT qty=0.1 price=None stop=None
+2026-05-01T15:10:02 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T15:10:02 | DEBUG    | bot.client | REQUEST  ► place_market_order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.1}
+2026-05-01T15:10:03 | DEBUG    | bot.client | RESPONSE ◄ place_market_order | response={'orderId': 13096060908, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'Ha8fObGxtdiLD7ln6yD1jd', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.1000', 'executedQty': '0.0000', 'cumQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1777628403177}
+2026-05-01T15:10:03 | INFO     | __main__ | Order placed successfully. orderId=13096060908
+2026-05-01T15:10:20 | INFO     | __main__ | Placing SELL LIMIT order | symbol=BTCUSDT qty=0.1 price=95000.0 stop=None
+2026-05-01T15:10:21 | INFO     | bot.client | BinanceFuturesClient initialised (testnet=True).
+2026-05-01T15:10:21 | DEBUG    | bot.client | REQUEST  ► place_limit_order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.1, 'price': 95000.0, 'timeInForce': 'GTC'}
+2026-05-01T15:10:21 | DEBUG    | bot.client | RESPONSE ◄ place_limit_order | response={'orderId': 13096061731, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'idYDlkuCkIDbSIivQrhvEo', 'price': '95000.00', 'avgPrice': '0.00', 'origQty': '0.1000', 'executedQty': '0.0000', 'cumQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1777628421464}
+2026-05-01T15:10:21 | INFO     | __main__ | Order placed successfully. orderId=13096061731
